@@ -1,0 +1,16 @@
+<div class="mb-4">
+  <h5 class="fw-bold text-secondary mb-3">Suggested Hubs</h5>
+  <p class="small text-muted mb-2">Join a private hub using an invite code.</p>
+  
+  {% for community in all_communities|slice:":5" %}
+      <div class="mb-2 border-bottom pb-2">
+          <span class="fw-bold text-dark"># {{ community.name }}</span>
+          <br>
+          <small class="text-muted">{{ community.members.count }} members</small>
+      </div>
+  {% endfor %}
+  
+  <a href="{% url 'join_community' %}" class="btn btn-sm btn-primary w-100 mt-2">
+    Join with Code
+  </a>
+</div>

@@ -1,0 +1,29 @@
+{% for author in authors %}
+  <a href="{% url 'show_profile_page' author.profile.id %}"
+     class="d-block text-decoration-none text-dark mb-3">
+
+    <div class="d-flex align-items-center gap-3 p-3 border-bottom">
+
+      {% if author.profile.profile_pic %}
+        <img src="{{ author.profile.profile_pic.url }}"
+             class="rounded-circle"
+             width="48"
+             height="48">
+      {% else %}
+        <i class="fa-solid fa-user-circle fa-2x text-secondary"></i>
+      {% endif %}
+
+      <div>
+        <div class="fw-bold">
+          {{ author.first_name }} {{ author.last_name }}
+        </div>
+        <small class="text-muted">
+          @{{ author.username }} · {{ author.posts_count }} posts
+        </small>
+      </div>
+
+    </div>
+  </a>
+{% empty %}
+  <p class="text-muted">No authors found.</p>
+{% endfor %}

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Join a Community</h1>
+    <p>Enter the secret code to become a member of a group.</p>
+    <hr>
+
+    <form method="POST" action="{% url 'join_community' %}">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Invite Code</label>
+            <input type="text" name="join_code" class="form-control" placeholder="Example: A1B2C3D4" required style="text-transform: uppercase;">
+        </div>
+        <button type="submit" class="btn btn-primary">Join Community</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+<!-- Header des résultats -->
+{% if posts %}
+  {% for post in posts %}
+    <a href="{% url 'article-detail' post.pk %}"
+       class="recent-post-link d-block text-decoration-none text-dark">
+
+      <div class="mb-4 pb-4 d-flex gap-3 align-items-start border-bottom">
+        <div class="flex-grow-1">
+
+          <div class="d-flex align-items-center mb-1">
+            {% if post.author.profile.profile_pic %}
+              <img src="{{ post.author.profile.profile_pic.url }}"
+                   class="rounded-circle me-2"
+                   width="40" height="40">
+            {% else %}
+              <i class="fa-solid fa-user-circle fs-2 me-2"></i>
+            {% endif %}
+            <strong>{{ post.author_full_name }}</strong>
+          </div>
+
+          <h4 class="mb-1 post-title">{{ post.title }}</h4>
+
+          <small class="text-muted d-flex gap-3">
+            <span>{{ post.post_date|date:"M d, Y" }}</span>
+            <span><i class="fa-solid fa-fire"></i> {{ post.likes.count }}</span>
+            <span><i class="fa-solid fa-comment"></i> {{ post.comments.count }}</span>
+          </small>
+
+        </div>
+         {% if post.header_image %}
+        <div class="flex-shrink-0" style="width: 150px;">
+          <img src="{{ post.header_image.url }}"
+               class="img-fluid rounded"
+               alt="{{ post.title }}">
+        </div>
+        {% endif %}
+      </div>
+    </a>
+  {% endfor %}
+{% else %}
+  <p class="text-muted">No post found.</p>
+{% endif %}

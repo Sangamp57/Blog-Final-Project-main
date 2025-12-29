@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Create Your Community</h1>
+    <hr>
+
+    {% if existing_community %}
+        <div class="alert alert-warning">
+            You already own a community: <strong>{{ existing_community.name }}</strong>. 
+            You can only create one group.
+        </div>
+        <a href="{% url 'my_community' %}" class="btn btn-primary">Go to My Community</a>
+    {% else %}
+        <form method="POST" action="{% url 'create_community' %}">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">Community Name</label>
+                <input type="text" name="name" class="form-control" required placeholder="Enter community name">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control" placeholder="What is this group about?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-success">Create & Generate Code</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% load static %}
+
+<div class="mb-4">
+  <h5 class="fw-bold text-secondary mb-3">My Communities</h5>
+  <ul class="list-unstyled">
+    {% if user.is_authenticated %}
+        {% for community in user.joined_communities.all %}
+            <li class="mb-2">
+                <a href="{% url 'community-hub' community.pk %}" class="text-decoration-none text-dark d-flex align-items-center">
+                    <i class="fa-solid fa-users me-2 text-primary"></i>
+                    {{ community.name }}
+                </a>
+            </li>
+        {% empty %}
+            <p class="text-muted small">You haven't joined any communities yet.</p>
+            <a href="{% url 'join_community' %}" class="btn btn-sm btn-outline-primary">Join One</a>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted small">Log in to see your communities.</p>
+    {% endif %}
+  </ul>
+</div>
+
+<div class="mt-4">
+    <a href="{% url 'create_community' %}" class="btn btn-sm btn-success w-100">Create New Community</a>
+</div>

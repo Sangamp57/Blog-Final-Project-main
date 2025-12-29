@@ -1,0 +1,35 @@
+{% block left_sidebar %}
+
+<div class="left-actions">
+
+  {% if user.is_authenticated %}
+  <button
+    id="likeBtn"
+    data-post-id="{{ post.pk }}"
+    class="action-item">
+
+    <i id="likeIcon"
+       class="fa-heart
+       {% if liked %}fa-solid text-danger{% else %}fa-regular text-secondary{% endif %}">
+    </i>
+    <span id="likeCount">{{ post.likes.count }}</span>
+  </button>
+  {% else %}
+  <a href="{% url 'login' %}" class="action-item">
+    <i class="fa-regular fa-heart"></i>
+    <span>{{ post.likes.count }}</span>
+  </a>
+  {% endif %}
+
+  <a href="#comments" class="action-item">
+    <i class="fa-regular fa-comment text-success"></i>
+    <span>{{ post.comments.count }}</span>
+  </a>
+
+  <a href="#" class="action-item">
+    <i class="fa-regular fa-bookmark text-primary"></i>
+  </a>
+
+</div>
+
+{% endblock %}

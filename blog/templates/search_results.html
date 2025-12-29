@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Search Results{% endblock %}
+
+{% block left_sidebar %}
+    {% include "sidebars/search_result_left.html" %}
+{% endblock %}
+
+{% block content %}
+
+<div class="search-switch mb-4">
+  <div class="d-flex gap-4">
+
+    <a href="?q={{ query }}&type=posts"
+       class="pb-2 text-decoration-none fw-semibold
+       {% if result_type == 'posts' or not result_type %}
+         border-bottom border-2 border-success text-success
+       {% else %}
+         text-muted
+       {% endif %}">
+      Posts
+    </a>
+
+    <a href="?q={{ query }}&type=authors"
+       class="pb-2 text-decoration-none fw-semibold
+       {% if result_type == 'authors' %}
+         border-bottom border-2 border-success text-success
+       {% else %}
+         text-muted
+       {% endif %}">
+      Authors
+    </a>
+
+    <a href="?q={{ query }}&type=categories"
+       class="pb-2 text-decoration-none fw-semibold
+       {% if result_type == 'categories' %}
+         border-bottom border-2 border-success text-success
+       {% else %}
+         text-muted
+       {% endif %}">
+      Categories
+    </a>
+  </div>
+</div>
+<br>
+
+
+<!-- Résultats -->
+<div id="searchResults">
+{% if query %}
+<div class="h4 mb-4">
+  <h5 class="fw-bold text-secondary">
+    Result
+    {% if query %}
+      for "<strong class="text-dark">{{ query }}</strong>"
+    {% endif %}
+  </h5>
+</div>
+{% endif %}
+    {% if result_type == 'authors' %}
+        {% include 'partials/search_authors_list.html' %}
+    {% elif result_type == 'categories' %}
+        {% include 'partials/search_categories_list.html' %}
+    {% else %}
+        {% include 'partials/search_posts_list.html' %}
+    {% endif %}
+</div>
+
+{% endblock %}
+
+{% block right_sidebar %}
+    {% include "sidebars/search_result_right.html" %}
+{% endblock %}

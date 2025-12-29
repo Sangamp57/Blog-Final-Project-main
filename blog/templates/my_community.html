@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>My Communities</h2>
+    <hr>
+
+    <div class="card mb-4 border-primary">
+        <div class="card-header bg-primary text-white">Community You Manage</div>
+        <div class="card-body">
+            {% if owned_community %}
+                <h3>{{ owned_community.name }}</h3>
+                <p>{{ owned_community.description }}</p>
+                <div class="p-3 bg-light border text-center">
+                    <p class="mb-1"><strong>Share this Invite Code:</strong></p>
+                    <h2 class="text-primary" style="letter-spacing: 5px;">{{ owned_community.join_code }}</h2>
+                </div>
+            {% else %}
+                <p>You haven't created a community yet.</p>
+                <a href="{% url 'create_community' %}" class="btn btn-sm btn-outline-primary">Create One Now</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">Communities You've Joined</div>
+        <ul class="list-group list-group-flush">
+            {% for group in joined_communities %}
+                <li class="list-group-item d-flex justify-content-between">
+                    {{ group.name }}
+                    <span class="badge bg-secondary">Member</span>
+                </li>
+            {% empty %}
+                <li class="list-group-item text-muted">You haven't joined any other communities yet.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title_tag }}{% endblock %}
+
+{% block left_sidebar %}
+  {% include "sidebars/article_details_left.html" %}
+{% endblock %}
+
+{% block content %}
+
+
+<small class="text-muted">
+  By {{ post.author.first_name }} {{ post.author.last_name }} · {{ post.post_date }}
+  {% if user.is_authenticated and user.id == post.author.id %}
+    · <a href="{% url 'update_post' post.pk %}">Edit</a>
+    · <a href="{% url 'delete_post' post.pk %}">Delete</a>
+  {% endif %}
+</small>
+<h1>{{ post.title }}</h1>
+
+<hr>
+
+{% if post.header_image %}
+  <img src="{{ post.header_image.url }}" class="img-fluid mb-3" alt="{{ post.title }}">
+{% endif %}
+
+<div>
+  {{ post.body|safe }}
+</div>
+
+<hr>
+
+<h3 id="comments">Comments</h3>
+
+{% if not post.comments.all %}
+  <p>No comments yet. <a href="{% url 'add_comment' post.pk %}">Add one</a></p>
+{% else %}
+  <a href="{% url 'add_comment' post.pk %}">Add Comment</a>
+  <br><br>
+
+  {% for comment in post.comments.all %}
+    <strong>{{ comment.name }} · {{ comment.date_added }}</strong>
+    <p>{{ comment.body }}</p>
+  {% endfor %}
+
+  <a href="{% url 'add_comment' post.pk %}">Add Comment</a>
+{% endif %}
+
+<br><br>
+
+{% endblock %}
+
+
+{% block right_sidebar %}
+  {% include "sidebars/article_details_right.html" %}
+{% endblock %}
